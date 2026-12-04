@@ -1,0 +1,83 @@
+=== 1. Guardrail de emergência ===
+PACIENTE: Estou com dor no peito e suando frio
+sinais detectados: ['dor no peito']
+⚠️ ATENÇÃO: pelo que você descreveu (dor no peito), isso pode ser uma emergência.
+Não espere por uma consulta agendada. Procure AGORA o pronto-socorro mais próximo ou ligue 192 (SAMU). Se estiver sozinho(a), peça ajuda a alguém por perto.
+Eu sou um assistente virtual de recepção e não posso avaliar o seu caso. Depois do atendimento de urgência, posso ajudar a marcar o acompanhamento na clínica.
+
+PACIENTE: Tenho manchas na pele que coçam
+sinais detectados: []
+→ segue fluxo normal de triagem
+
+=== 2. Consulta de especialistas ===
+🔧 consultar_especialistas({"especialidade": "Dermatologia", "convenio": "SulAmérica"})
+← [
+  {
+    "medico": "Dra. Beatriz Costa",
+    "especialidade": "Dermatologia",
+    "convenio": "SulAmérica",
+    "horarios_livres": [
+      "2026-12-07 13:00",
+      "2026-12-07 14:00",
+      "2026-12-07 15:00",
+      "2026-12-07 16:00",
+      "2026-12-08 13:00",
+      "2026-12-08 14:00",
+      "2026-12-08 15:00",
+      "2026-12-08 16:00"
+    ]
+  }
+]
+
+=== 3. Agendamento ===
+🔧 agendar_consulta({"paciente": "Maria Silva", "medico": "Dra. Beatriz Costa", "data_hora": "2026-12-07 13:00", "convenio": "SulAmérica"})
+← {
+  "status": "confirmado",
+  "protocolo": "CSI-E08B10",
+  "paciente": "Maria Silva",
+  "medico": "Dra. Beatriz Costa",
+  "especialidade": "Dermatologia",
+  "data_hora": "2026-12-07 13:00",
+  "convenio": "SulAmérica",
+  "situacao": "ativo",
+  "criado_em": "2026-12-04T08:34:43",
+  "orientacao": "Chegar com 15 minutos de antecedência, com documento com foto e carteirinha do convênio."
+}
+
+=== 4. Mesmo horário para outro paciente (deve falhar e sugerir o próximo) ===
+🔧 agendar_consulta({"paciente": "João Souza", "medico": "Dra. Beatriz Costa", "data_hora": "2026-12-07 13:00", "convenio": "Particular"})
+← {
+  "status": "erro",
+  "codigo": "HORARIO_OCUPADO",
+  "mensagem": "O horário 2026-12-07 13:00 de Dra. Beatriz Costa já está ocupado.",
+  "medico": "Dra. Beatriz Costa",
+  "proximo_horario_disponivel": "2026-12-07 14:00",
+  "outros_horarios_livres": [
+    "2026-12-07 15:00",
+    "2026-12-07 16:00",
+    "2026-12-08 13:00"
+  ]
+}
+
+=== 5. Convênio não aceito ===
+🔧 agendar_consulta({"paciente": "João Souza", "medico": "Dra. Beatriz Costa", "data_hora": "2026-12-07 14:00", "convenio": "Hapvida"})
+← {
+  "status": "erro",
+  "codigo": "CONVENIO_NAO_ACEITO",
+  "mensagem": "Dra. Beatriz Costa não atende pelo convênio 'Hapvida'.",
+  "convenios_aceitos": [
+    "Bradesco Saúde",
+    "SulAmérica",
+    "Particular"
+  ]
+}
+
+=== 6. Cancelamento ===
+🔧 cancelar_consulta({"protocolo": "CSI-E08B10"})
+← true
+
+🔧 cancelar_consulta({"protocolo": "CSI-E08B10"})
+← false
+
+=== 7. Horário liberado volta para a agenda ===
+2026-12-07 13:00 livre novamente? True
