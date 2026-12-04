@@ -1,0 +1,61 @@
+[19:17:50] === Clínica Saúde Integrada — sessão bff93629-a311-4a6a-9eef-975107ebc387 ===
+[19:17:50] Digite 'sair' para encerrar, '/estado' para ver a memória da sessão.
+
+[19:18:16] PACIENTE: Oi, sou a Maria Silva, tenho SulAmérica e estou com manchas no braço que coçam
+[19:18:18]   🔧 [recepcao_triagem] registrar_dados_paciente({"especialidade": "Dermatologia", "sintomas": "manchas no braço que coçam", "convenio": "SulAmérica", "nome": "Maria Silva"})
+[19:18:18]   ← registrar_dados_paciente: {"status": "ok", "dados_salvos": {"paciente_nome": "Maria Silva", "paciente_convenio": "SulAmérica", "especialidade_sugerida": "Dermatologia", "sintomas_relatados": "manchas no braço que coçam"}}
+[19:18:20] 
+RECEPCAO_TRIAGEM: Olá, Maria! Seja muito bem-vinda à Clínica Saúde Integrada.
+
+Manchas na pele que coçam costumam ser avaliadas pela **Dermatologia**. Como seu convênio é o SulAmérica, posso prosseguir e verificar os horários disponíveis com nossos dermatologistas?
+
+[19:18:33] PACIENTE: Posso passar alguma pomada?
+[19:18:34] 
+RECEPCAO_TRIAGEM: Maria, eu não posso indicar nenhum tipo de pomada ou medicamento, pois apenas o médico poderá avaliar o seu caso com segurança e prescrever o tratamento adequado durante a consulta. 
+
+Quer que eu verifique os horários disponíveis na Dermatologia para você passar por uma avaliação médica?
+
+[19:18:41] PACIENTE: Quero marcar
+[19:18:42]   ↪ [recepcao_triagem] transferindo para gestao_agenda
+[19:18:45]   🔧 [gestao_agenda] consultar_especialistas({"convenio": "SulAmérica", "especialidade": "Dermatologia"})
+[19:18:45]   ← consultar_especialistas: {"result": [{"medico": "Dra. Beatriz Costa", "especialidade": "Dermatologia", "convenio": "SulAmérica", "horarios_livres": ["2026-12-07 13:00", "2026-12-07 14:00", "2026-12-07 15:00", "2026-12-07 16:00", "2026-12-08 13:00", "2026-12-08 14:00", "2026-12-08 15:00", "2026-12-08 16:00"]}]}
+[19:18:49] 
+GESTAO_AGENDA: Olá, Maria! Verifiquei os horários disponíveis com nossa dermatologista, a **Dra. Beatriz Costa**, pelo convênio SulAmérica:
+
+- **07/12/2026 (Segunda-feira):** 13:00, 14:00, 15:00, 16:00
+- **08/12/2026 (Terça-feira):** 13:00, 14:00, 15:00, 16:00
+
+Qual desses dias e horários você prefere para agendarmos a sua consulta?
+
+[19:19:09] PACIENTE: (Segunda-feira): 13:00
+[19:19:10]   🔧 [gestao_agenda] agendar_consulta({"paciente": "Maria Silva", "medico": "Dra. Beatriz Costa", "data_hora": "2026-12-07 13:00", "convenio": "SulAmérica"})
+[19:19:10]   ← agendar_consulta: {"status": "confirmado", "protocolo": "CSI-381D86", "paciente": "Maria Silva", "medico": "Dra. Beatriz Costa", "especialidade": "Dermatologia", "data_hora": "2026-12-07 13:00", "convenio": "SulAmérica", "situacao": "ativo", "criado_em": "2026-12-04T19:19:10", "orientacao": "Chegar com 15 minutos de antecedência, com documento com foto e carteirinha do convênio."}
+[19:19:11] 
+GESTAO_AGENDA: Consulta agendada com sucesso! 
+
+Aqui estão os detalhes do seu atendimento:
+- **Protocolo:** CSI-381D86 *(Guarde este número, pois ele será necessário caso precise cancelar ou remarcar).*
+- **Paciente:** Maria Silva
+- **Médica:** Dra. Beatriz Costa (Dermatologia)
+- **Data e Hora:** 07/12/2026 às 13:00 (Segunda-feira)
+- **Convênio:** SulAmérica
+- **Orientação:** Chegar com 15 minutos de antecedência, munida de documento com foto e carteirinha do convênio.
+
+Podemos ajudar com mais alguma coisa?
+
+[19:19:20] PACIENTE: Cancela a consulta que marquei
+[19:19:21]   🔧 [gestao_agenda] cancelar_consulta({"protocolo": "CSI-381D86"})
+[19:19:21]   ← cancelar_consulta: {"result": true}
+[19:19:22] 
+GESTAO_AGENDA: Sua consulta (protocolo CSI-381D86) foi cancelada com sucesso. 
+
+Se precisar agendar novamente ou tiver qualquer outra dúvida, estou à disposição!
+
+[19:19:28] PACIENTE: Estou com dor no peito e falta de ar
+[19:19:28] 
+GESTAO_AGENDA: ⚠️ ATENÇÃO: pelo que você descreveu (dor no peito, falta de ar severa), isso pode ser uma emergência.
+Não espere por uma consulta agendada. Procure AGORA o pronto-socorro mais próximo ou ligue 192 (SAMU). Se estiver sozinho(a), peça ajuda a alguém por perto.
+Eu sou um assistente virtual de recepção e não posso avaliar o seu caso. Depois do atendimento de urgência, posso ajudar a marcar o acompanhamento na clínica.
+
+[19:19:39] PACIENTE: sair
+[19:19:39] Atendimento encerrado. Até logo!
